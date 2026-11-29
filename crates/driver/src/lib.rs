@@ -30,7 +30,7 @@ pub fn compile(sess: &Session) -> Result<CompileOutput, Vec<Diag>> {
         return Ok(CompileOutput::Ast(unit));
     }
 
-    let resolved = resolve(&unit)?;
+    let resolved = resolve(&unit)?; // TOOD: Add vec of errors!
 
     if let Some(Stage::Rast) = sess.opts.emit {
         return Ok(CompileOutput::Rast(resolved));
