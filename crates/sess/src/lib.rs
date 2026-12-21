@@ -4,7 +4,7 @@ use std::path::PathBuf;
 pub enum Stage {
     Tok,
     Ast,
-    Rast,
+    ResMap,
 }
 
 pub struct Options {
