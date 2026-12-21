@@ -28,6 +28,6 @@ pub(crate) enum Stage {
     #[value(alias = "tokens")]
     Tok,
     Ast,
-    Rast,
+    ResMap,
     // TODO: Add the rest stages.
 }
