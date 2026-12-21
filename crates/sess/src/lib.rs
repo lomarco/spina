@@ -5,6 +5,7 @@ pub enum Stage {
     Tok,
     Ast,
     ResMap,
+    Tast,
 }
 
 pub struct Options {

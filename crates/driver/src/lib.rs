@@ -38,6 +38,9 @@ pub fn compile(sess: &Session) -> Result<CompileOutput, Vec<Diag>> {
     }
 
     let checked = typeck(&unit, &resolved)?; // TOOD: Add vec of errors!
+    if let Some(Stage::T) = sess.opts.emit {
+        return Ok(CompileOutput::)
+    }
 
     // TODO: Add the rests
     Ok(CompileOutput::Ast(unit))
