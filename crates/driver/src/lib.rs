@@ -14,7 +14,7 @@ use std::process::ExitCode;
 pub enum CompileOutput {
     Tokens(TokenStream),
     Ast(Unit),
-    Rast(Resolved),
+    ResMap(Resolved),
 }
 
 pub fn compile(sess: &Session) -> Result<CompileOutput, Vec<Diag>> {
@@ -32,8 +32,8 @@ pub fn compile(sess: &Session) -> Result<CompileOutput, Vec<Diag>> {
 
     let resolved = resolve(&unit)?;
 
-    if let Some(Stage::Rast) = sess.opts.emit {
-        return Ok(CompileOutput::Rast(resolved));
+    if let Some(Stage::ResMap) = sess.opts.emit {
+        return Ok(CompileOutput::ResMap(resolved));
     }
 
     // TODO: Add the rests
@@ -69,7 +69,7 @@ fn run() {
     match (sess.opts.emit, artifact) {
         (Some(Stage::Tok), CompileOutput::Tokens(stream)) => println!("{stream:?}"),
         (Some(Stage::Ast), CompileOutput::Ast(unit)) => println!("{unit:?}"),
-        (Some(Stage::Rast), CompileOutput::Rast(resolved)) => println!("{resolved:?}"),
+        (Some(Stage::ResMap), CompileOutput::ResMap(resolved)) => println!("{resolved:?}"),
         _ => {} // TODO: Add -o key
     }
 }
