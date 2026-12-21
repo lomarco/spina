@@ -125,6 +125,7 @@ dependencies = [
  "parser",
  "resolve",
  "sess",
+ "typeck",
 ]
 
 [[package]]
@@ -311,6 +312,10 @@ dependencies = [
  "quote",
  "unicode-ident",
 ]
+
+[[package]]
+name = "typeck"
+version = "0.0.0-test"
 
 [[package]]
 name = "unicode-ident"

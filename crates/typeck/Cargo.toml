@@ -1,0 +1,6 @@
+[package]
+name = "typeck"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]

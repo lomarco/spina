@@ -9,6 +9,7 @@ use parser::{Unit, parse};
 use resolve::{Resolved, resolve};
 use sess::{Options, Session, Source, Stage};
 use std::process::ExitCode;
+use typeck::typeck;
 
 #[derive(Debug)]
 pub enum CompileOutput {
@@ -35,6 +36,8 @@ pub fn compile(sess: &Session) -> Result<CompileOutput, Vec<Diag>> {
     if let Some(Stage::Rast) = sess.opts.emit {
         return Ok(CompileOutput::Rast(resolved));
     }
+
+    let checked = typeck(&unit, &resolved)?; // TOOD: Add vec of errors!
 
     // TODO: Add the rests
     Ok(CompileOutput::Ast(unit))
